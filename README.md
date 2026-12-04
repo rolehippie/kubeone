@@ -24,6 +24,7 @@ Building and improving this Ansible role have been sponsored by my current and p
   - [kubeone_apiserver_host](#kubeone_apiserver_host)
   - [kubeone_apiserver_port](#kubeone_apiserver_port)
   - [kubeone_apiserver_sans](#kubeone_apiserver_sans)
+  - [kubeone_arch](#kubeone_arch)
   - [kubeone_cloud_provider](#kubeone_cloud_provider)
   - [kubeone_cluster_name](#kubeone_cluster_name)
   - [kubeone_cni_config](#kubeone_cni_config)
@@ -198,6 +199,16 @@ Additional domains or addresses for the Kubernetes API
 
 ```YAML
 kubeone_apiserver_sans: []
+```
+
+### kubeone_arch
+
+Target system architecture of the binary
+
+#### Default value
+
+```YAML
+kubeone_arch: "{{ {'x86_64': 'amd64', 'aarch64': 'arm64', 'arm64': 'arm64'}.get(ansible_facts['architecture'], 'amd64') }}"
 ```
 
 ### kubeone_cloud_provider
@@ -629,7 +640,7 @@ URL to download the KubeOne release from
 #### Default value
 
 ```YAML
-kubeone_release_download: https://github.com/kubermatic/kubeone/releases/download/v{{ kubeone_release_version }}/kubeone_{{ kubeone_release_version }}_linux_amd64.zip
+kubeone_release_download: https://github.com/kubermatic/kubeone/releases/download/v{{ kubeone_release_version }}/kubeone_{{ kubeone_release_version }}_linux_{{ kubeone_arch }}.zip
 ```
 
 ### kubeone_release_version
