@@ -174,8 +174,11 @@
 - name: Apply cluster config
   when: kubeone_force_apply or kubeone_config_file.changed
   environment: "{{ kubeone_environment_variables }}"
+  changed_when: true
   ansible.builtin.shell:
+    executable: /bin/bash
     cmd: |
+      set -o pipefail
       kubeone-{{ kubeone_release_version }} \
          --verbose --manifest {{ kubeone_config_path }} \
         apply \
