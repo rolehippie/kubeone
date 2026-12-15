@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.5.0](https://github.com/rolehippie/kubeone/compare/v2.4.0...v2.5.0) (2026-12-15)
+
+### Features
+
+* improve testing behavior ([781f399](https://github.com/rolehippie/kubeone/commit/781f399f7e6f59fca769a29d45fa6306692ed6b6))
+
 ## [2.4.0](https://github.com/rolehippie/kubeone/compare/v2.3.0...v2.4.0) (2026-12-07)
 
 * automated release update [skip ci] ([eeb2f38](https://github.com/rolehippie/kubeone/commit/eeb2f3840ac5dc4f5058c5b4ae9645a3f74cf0a8))
